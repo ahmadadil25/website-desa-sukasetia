@@ -61,6 +61,7 @@
 
 <main id="beranda">
   <div class="hero">
+    <div class="hero-carousel">
     <div class="hero-track" id="hero-track">
     <div class="hero-slide">
     <img class="bg" src="assets/curug.jpg" alt="Air terjun Curug Badak di tengah hutan hijau Sukasetia">
@@ -87,6 +88,9 @@
       <img class="bg" src="assets/curug-badak-2.jpg" alt="" aria-hidden="true">
       <div class="slide-teks"><b>Curug Badak Hanoman</b><span>Dusun Setiamulya</span></div>
     </div>
+    </div>
+    <button class="panah panah-kiri" type="button" aria-label="Sebelumnya" data-carousel-prev="hero-track"><span aria-hidden="true">‹</span></button>
+    <button class="panah panah-kanan" type="button" aria-label="Berikutnya" data-carousel-next="hero-track"><span aria-hidden="true">›</span></button>
     </div>
     <div class="hero-dots" id="hero-dots" aria-label="Pilih banner">
       <button type="button" class="aktif" aria-label="Banner 1"></button>
@@ -213,7 +217,8 @@
     <div class="wrap">
       <h2 id="judul-sotk">SOTK</h2>
       <p class="subjudul">Struktur Organisasi dan Tata Kerja Desa Sukasetia</p>
-      <div class="sotk-grid">
+      <div class="carousel-wrap carousel-sotk">
+      <div class="sotk-grid" id="sotk-track">
         <article class="sotk-kartu">
           <div class="wajah">
             <svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg>
@@ -250,6 +255,9 @@
             <p class="jabatan">Kepala Dusun — 6 dusun</p>
           </div>
         </article>
+      </div>
+      <button class="panah panah-kiri" type="button" aria-label="Sebelumnya" data-carousel-prev="sotk-track"><span aria-hidden="true">‹</span></button>
+      <button class="panah panah-kanan" type="button" aria-label="Berikutnya" data-carousel-next="sotk-track"><span aria-hidden="true">›</span></button>
       </div>
     </div>
   </section>
@@ -305,7 +313,8 @@
       <h2 id="judul-berita">Berita Desa</h2>
       <p class="subjudul">Menyajikan informasi terbaru tentang peristiwa, berita terkini, dan artikel-artikel jurnalistik dari Desa Sukasetia</p>
       <p class="catatan-berita">Contoh berita — berita resmi desa akan ditampilkan setelah diterbitkan oleh Pemerintah Desa.</p>
-      <div class="berita-grid">
+      <div class="carousel-wrap carousel-berita">
+      <div class="berita-grid" id="berita-track">
         <article class="berita-kartu">
           <figure>
             <div class="foto-kartu">
@@ -348,6 +357,9 @@
           </div>
         </article>
       </div>
+      <button class="panah panah-kiri" type="button" aria-label="Sebelumnya" data-carousel-prev="berita-track"><span aria-hidden="true">‹</span></button>
+      <button class="panah panah-kanan" type="button" aria-label="Berikutnya" data-carousel-next="berita-track"><span aria-hidden="true">›</span></button>
+      </div>
     </div>
   </section>
 
@@ -359,7 +371,8 @@
           <p class="subjudul">Informasi tentang potensi dan kemajuan desa di berbagai bidang seperti ekonomi, pariwisata, pertanian, industri kreatif, dan kelestarian lingkungan</p>
         </div>
       </div>
-      <div class="potensi-grid">
+      <div class="carousel-wrap carousel-potensi">
+      <div class="potensi-grid" id="potensi-track">
         <article class="potensi-item">
           <figure style="margin:0">
             <div class="lingkaran"><img src="assets/padi.jpg" width="1280" height="854" loading="lazy" alt="Foto ilustrasi bulir padi hijau yang mulai menguning di sawah"></div>
@@ -385,6 +398,9 @@
           <p>Badan Usaha Milik Desa yang berdiri sejak 2016 ini menjalankan usaha jual beli dan simpan pinjam, termasuk memasok beras untuk dapur program Makan Bergizi Gratis (MBG).</p>
         </article>
       </div>
+      <button class="panah panah-kiri" type="button" aria-label="Sebelumnya" data-carousel-prev="potensi-track"><span aria-hidden="true">‹</span></button>
+      <button class="panah panah-kanan" type="button" aria-label="Berikutnya" data-carousel-next="potensi-track"><span aria-hidden="true">›</span></button>
+      </div>
     </div>
   </section>
 
@@ -395,7 +411,8 @@
         <div class="isi">
           <h2 id="judul-wisata">Wisata Desa</h2>
           <p class="subjudul">Layanan yang mempermudah promosi wisata desa sehingga dapat menarik pengunjung desa</p>
-          <div class="wisata-kartu">
+          <div class="carousel-wrap carousel-wisata">
+          <div class="wisata-kartu" id="wisata-track">
             <article>
               <figure class="foto-wisata">
                 <img src="assets/curug.jpg" width="1600" height="1200" loading="lazy" alt="Air terjun Curug Badak Hanoman jatuh dari tebing di tengah hutan hijau Dusun Setiamulya">
@@ -433,6 +450,9 @@
               </div>
             </article>
           </div>
+          <button class="panah panah-kiri" type="button" aria-label="Sebelumnya" data-carousel-prev="wisata-track"><span aria-hidden="true">‹</span></button>
+          <button class="panah panah-kanan" type="button" aria-label="Berikutnya" data-carousel-next="wisata-track"><span aria-hidden="true">›</span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -442,7 +462,8 @@
     <div class="wrap">
       <h2 id="judul-beli">BELI DARI DESA</h2>
       <p class="subjudul">Layanan promosi produk UMKM desa sehingga mampu meningkatkan perekonomian masyarakat desa</p>
-      <div class="produk-grid">
+      <div class="carousel-wrap carousel-beli">
+      <div class="produk-grid" id="beli-track">
         <article class="produk">
           <figure class="foto-produk"><img class="fokus-anyaman" src="assets/anyaman.jpg" width="1200" height="675" loading="lazy" alt="Foto ilustrasi anyaman bambu berbentuk boboko dan besek yang belum selesai"><span class="tanda tanda-ilustrasi">Foto ilustrasi</span></figure>
           <div class="isi-produk"><p class="kategori">Anyaman bambu</p><h3>Boboko</h3><p>Wadah nasi anyaman bambu buatan pengrajin Sukasetia.</p><p class="harga">Harga menunggu konfirmasi penjual</p></div>
@@ -475,6 +496,9 @@
           <figure class="foto-produk"><img src="assets/kecimpring.jpg" width="1000" height="1000" loading="lazy" alt="Foto ilustrasi kemasan kecimpring singkong"><span class="tanda tanda-ilustrasi">Foto ilustrasi</span></figure>
           <div class="isi-produk"><p class="kategori">Olahan pangan</p><h3>Kecimpring</h3><p>Kerupuk singkong rumahan buatan warga desa.</p><p class="harga">Harga menunggu konfirmasi penjual</p></div>
         </article>
+      </div>
+      <button class="panah panah-kiri" type="button" aria-label="Sebelumnya" data-carousel-prev="beli-track"><span aria-hidden="true">‹</span></button>
+      <button class="panah panah-kanan" type="button" aria-label="Berikutnya" data-carousel-next="beli-track"><span aria-hidden="true">›</span></button>
       </div>
       <p class="catatan-beli">Pemesanan produk UMKM menunggu kanal kontak resmi desa diisi pada bagian Kontak Desa di bawah.</p>
     </div>

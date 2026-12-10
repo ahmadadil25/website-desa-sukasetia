@@ -710,3 +710,66 @@
   @media (prefers-color-scheme:dark){
     .sotk-kartu .wajah,.apb .ilustrasi{color:#6fce9f}
   }
+
+  /* ===== Panah carousel: tanda bahwa isinya bisa digeser =====
+     Hero: panah tampil di semua lebar layar. Bagian lain: panah hanya
+     di HP (≤767px), tempat grid-nya berubah jadi carousel geser. */
+  .panah{display:none;width:44px;height:44px;padding:0;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface);color:var(--heading);
+    box-shadow:0 2px 10px rgba(10,38,6,.30);cursor:pointer;place-items:center}
+  .panah span{font-size:30px;font-weight:700;line-height:1;transform:translateY(-2px)}
+  .panah:hover{background:var(--surface2)}
+  .panah:disabled{opacity:.38;cursor:default;box-shadow:0 1px 4px rgba(10,38,6,.18)}
+  .hero-carousel{position:relative}
+  .hero .panah{display:grid;position:absolute;top:50%;transform:translateY(-50%);z-index:6}
+  .hero .panah-kiri{left:16px}
+  .hero .panah-kanan{right:16px}
+
+  /* Desktop: banner hero ikut jadi carousel 3 slide supaya panahnya
+     berfungsi, lengkap dengan dot indikator di bawah tengah banner. */
+  @media (min-width:768px){
+    .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+    .hero-track::-webkit-scrollbar{display:none}
+    .hero-slide{position:relative;flex:0 0 100%;overflow:hidden;scroll-snap-align:start}
+    .hero-slide-tambahan{display:block}
+    .hero::after{display:none}
+    .hero-slide::after{content:"";position:absolute;inset:0;
+      background:linear-gradient(92deg,rgba(10,38,6,.88) 0%,rgba(10,38,6,.66) 55%,rgba(10,38,6,.24) 100%)}
+    /* Teks digeser ke dalam supaya tidak tertutup panah kiri/kanan */
+    .hero .inner{padding-left:64px;padding-right:64px}
+    .slide-teks{position:absolute;left:0;right:0;bottom:0;z-index:1;
+      padding:56px max(80px,calc((100% - 1180px)/2 + 64px));
+      text-shadow:0 1px 6px rgba(0,0,0,.55)}
+    .slide-teks b{display:block;font-family:Outfit,system-ui,sans-serif;
+      font-size:clamp(2rem,4vw,3rem);line-height:1.12}
+    .slide-teks span{display:block;margin-top:8px;font-size:1.05rem;font-weight:700;color:#e6f5dc}
+    .hero-dots{display:flex;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+      z-index:6;gap:2px}
+    .hero-dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;
+      display:grid;place-items:center;padding:0}
+    .hero-dots button::before{content:"";width:10px;height:10px;border-radius:50%;
+      background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.55)}
+    .hero-dots button.aktif::before{background:#fff}
+  }
+
+  @media (max-width:767px){
+    .hero .panah-kiri{left:8px}
+    .hero .panah-kanan{right:8px}
+    /* Teks banner digeser ke dalam supaya tidak tertutup panah */
+    .hero .inner,.slide-teks{padding-left:58px;padding-right:58px}
+
+    /* Panah bagian lain: melayang di tepi kiri/kanan, sejajar area foto
+       kartu — tidak menutupi teks maupun label "Contoh"/"Foto ilustrasi". */
+    .carousel-wrap{position:relative;margin-top:20px}
+    .carousel-potensi{margin-top:22px}
+    .carousel-wrap > .sotk-grid,.carousel-wrap > .berita-grid,
+    .carousel-wrap > .potensi-grid,.carousel-wrap > .wisata-kartu,
+    .carousel-wrap > .produk-grid{margin-top:0}
+    .carousel-wrap .panah{display:grid;position:absolute;z-index:6;
+      top:calc((100vw - 32px)*0.3125 + 2px);transform:translateY(-50%)}
+    .carousel-wrap .panah-kiri{left:-8px}
+    .carousel-wrap .panah-kanan{right:-8px}
+    .carousel-sotk .panah{top:calc((100vw - 48px)*0.205 + 2px)}
+    .carousel-potensi .panah{top:calc(24px + min(95px,27vw))}
+    .carousel-beli .panah{top:calc((100vw - 48px)*0.1875 + 2px)}
+  }

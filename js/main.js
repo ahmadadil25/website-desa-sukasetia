@@ -89,22 +89,58 @@
         tandaiAktif();
       });
     });
-    /* Banner carousel HP: titik indikator mengikuti geseran */
+    /* Panah carousel: klik menggeser satu kartu (satu slide untuk hero);
+       panah meredup/nonaktif saat sudah di kartu pertama/terakhir. */
+    var kurangGerak = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function langkahGeser(track) {
+      if (track.children.length > 1) {
+        var jarak = track.children[1].offsetLeft - track.children[0].offsetLeft;
+        if (jarak > 0) return jarak;
+      }
+      return track.clientWidth;
+    }
+    function pasangPanah(idTrack) {
+      var track = document.getElementById(idTrack);
+      var prev = document.querySelector('[data-carousel-prev="' + idTrack + '"]');
+      var next = document.querySelector('[data-carousel-next="' + idTrack + '"]');
+      if (!track || !prev || !next) return;
+      function perbarui() {
+        var maks = track.scrollWidth - track.clientWidth;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= maks - 2;
+      }
+      prev.addEventListener("click", function () {
+        track.scrollBy({ left: -langkahGeser(track), behavior: kurangGerak ? "auto" : "smooth" });
+      });
+      next.addEventListener("click", function () {
+        track.scrollBy({ left: langkahGeser(track), behavior: kurangGerak ? "auto" : "smooth" });
+      });
+      track.addEventListener("scroll", perbarui, { passive: true });
+      window.addEventListener("resize", perbarui);
+      window.addEventListener("load", perbarui);
+      perbarui();
+    }
+    ["hero-track", "sotk-track", "berita-track", "potensi-track", "wisata-track", "beli-track"]
+      .forEach(pasangPanah);
+
+    /* Banner carousel: titik indikator mengikuti geseran */
     var track = document.getElementById("hero-track");
     var dots = Array.prototype.slice.call(document.querySelectorAll("#hero-dots button"));
     if (track && dots.length) {
-      var slides = track.children;
       function tandaiDot() {
-        var lebar = slides[0].offsetWidth + 10;
-        var idx = Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / lebar)));
+        var idx = Math.min(dots.length - 1,
+          Math.max(0, Math.round(track.scrollLeft / langkahGeser(track))));
         dots.forEach(function (d, i) { d.classList.toggle("aktif", i === idx); });
       }
       track.addEventListener("scroll", tandaiDot, { passive: true });
+      window.addEventListener("resize", tandaiDot);
       dots.forEach(function (d, i) {
         d.addEventListener("click", function () {
-          track.scrollTo({ left: i * (slides[0].offsetWidth + 10), behavior: "smooth" });
+          track.scrollTo({ left: i * langkahGeser(track), behavior: kurangGerak ? "auto" : "smooth" });
         });
       });
+      tandaiDot();
     }
 
     /* Navigasi bawah HP: tandai tujuan yang diketuk */
