@@ -186,9 +186,9 @@
   .berita-kosong b{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:6px}
 
   /* Potensi Desa */
-  .potensi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:30px}
+  .potensi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:30px}
   .potensi-item{text-align:left}
-  .potensi-item .lingkaran{width:min(280px,78vw);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto}
+  .potensi-item .lingkaran{width:min(280px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto}
   .potensi-item .lingkaran img{width:100%;height:100%;object-fit:cover}
   .potensi-item .lingkaran.teks-lingkaran{background:var(--green);color:#fff;display:grid;place-content:center;
     text-align:center;padding:30px}
@@ -265,13 +265,6 @@
   .ke-atas.tampil{display:grid}
 
   @media (max-width:1020px){
-    .sotk-grid{grid-template-columns:repeat(2,1fr)}
-    .produk-grid,.galeri-grid{grid-template-columns:repeat(2,1fr)}
-    .wisata-kartu{grid-template-columns:1fr}
-    .wisata-kartu figure.foto-wisata img{aspect-ratio:21/9}
-    footer .kontak-baris{grid-template-columns:1fr 1fr}
-  }
-  @media (max-width:860px){
     header.atas .wrap{flex-wrap:wrap;min-height:0}
     .nav-toggle{display:flex}
     nav.utama{flex-basis:100%}
@@ -281,6 +274,13 @@
     ul.submenu{position:static;box-shadow:none;border:0;background:rgba(0,0,0,.14);border-radius:0}
     ul.submenu a{color:#fff!important}
     ul.submenu a:hover{background:rgba(0,0,0,.18)}
+    .sotk-grid{grid-template-columns:repeat(2,1fr)}
+    .produk-grid,.galeri-grid{grid-template-columns:repeat(2,1fr)}
+    .wisata-kartu{grid-template-columns:1fr}
+    .wisata-kartu figure.foto-wisata img{aspect-ratio:21/9}
+    footer .kontak-baris{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
     .jelajahi{grid-template-columns:1fr;gap:8px}
     .profil-grid,.sambutan,.apb{grid-template-columns:1fr;gap:26px}
     .sambutan .papan-nama{width:min(280px,72vw);margin-inline:auto}
@@ -428,10 +428,10 @@
     /* Banner carousel: slide 90%, tinggi 180px, intip slide berikutnya */
     .hero{background:transparent;overflow:visible;color:#fff}
     .hero::after{display:none}
-    .hero-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
-      padding:12px 12px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .hero-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+      padding:12px 12px 2px;scroll-padding-left:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .hero-track::-webkit-scrollbar{display:none}
-    .hero-slide{position:relative;flex:0 0 90%;height:180px;border-radius:12px;
+    .hero-slide{position:relative;flex:0 0 100%;height:180px;border-radius:12px;
       overflow:hidden;scroll-snap-align:start;background:var(--green-deep)}
     .hero-slide-tambahan{display:block}
     .hero-slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -478,10 +478,10 @@
     .peta-kanvas{height:320px}
 
     /* SOTK: carousel geser, kartu 45% */
-    .sotk-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
-      margin:20px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
+    .sotk-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+      margin:20px -16px 0;padding:2px 16px 8px;scroll-padding-left:16px;scrollbar-width:none}
     .sotk-grid::-webkit-scrollbar{display:none}
-    .sotk-kartu{flex:0 0 45%;scroll-snap-align:start}
+    .sotk-kartu{flex:0 0 calc((100% - 16px)/2);scroll-snap-align:start}
 
     /* Administrasi Penduduk: grid 3 kolom ikon + angka + label */
     #administrasi .subjudul{display:none}
@@ -521,10 +521,10 @@
     .pembiayaan-mobile .surplus b{color:var(--ink)}
 
     /* Potensi, Wisata, Beli: carousel geser seperti Kersik */
-    .potensi-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
-      margin:22px -16px 0;padding:2px 16px 10px;scrollbar-width:none}
+    .potensi-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+      margin:22px -16px 0;padding:2px 16px 10px;scroll-padding-left:16px;scrollbar-width:none}
     .potensi-grid::-webkit-scrollbar{display:none}
-    .potensi-item{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);
+    .potensi-item{flex:0 0 100%;scroll-snap-align:start;background:var(--surface);
       border-radius:12px;box-shadow:var(--shadow);padding:22px 18px}
     .potensi-item .lingkaran{width:min(190px,54vw)}
     .potensi-item p{text-align:center}
@@ -534,10 +534,10 @@
     .wisata-panel .isi{padding:0}
     .wisata-panel h2{font-size:1.25rem;text-align:center;color:#4da91b}
     .wisata-panel .subjudul{color:var(--ink)}
-    .wisata-kartu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
-      margin:20px -16px 0;padding:2px 16px 10px;scrollbar-width:none}
+    .wisata-kartu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+      margin:20px -16px 0;padding:2px 16px 10px;scroll-padding-left:16px;scrollbar-width:none}
     .wisata-kartu::-webkit-scrollbar{display:none}
-    .wisata-kartu article{flex:0 0 88%;scroll-snap-align:start;background:var(--surface);
+    .wisata-kartu article{flex:0 0 100%;scroll-snap-align:start;background:var(--surface);
       box-shadow:var(--shadow);border-radius:12px}
     .wisata-kartu figure.foto-wisata img{aspect-ratio:16/10}
     .wisata-kartu .label{color:#4da91b}
@@ -546,10 +546,10 @@
     .wisata-kartu .info b{color:var(--ink)}
     .wisata-kartu a{color:#4da91b}
 
-    .produk-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
-      margin:20px -16px 0;padding:2px 16px 10px;scrollbar-width:none}
+    .produk-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+      margin:20px -16px 0;padding:2px 16px 10px;scroll-padding-left:16px;scrollbar-width:none}
     .produk-grid::-webkit-scrollbar{display:none}
-    .produk{flex:0 0 78%;scroll-snap-align:start}
+    .produk{flex:0 0 calc((100% - 16px)/2);scroll-snap-align:start}
     .catatan-beli{text-align:center}
 
     /* Galeri 3 kolom */
