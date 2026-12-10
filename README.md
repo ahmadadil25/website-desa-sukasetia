@@ -8,15 +8,20 @@ Contoh / draf proker Tambahan (10%) KKN Kelompok 46 Universitas Siliwangi, Perio
 
 ## Isi
 
-- Beranda — sambutan dan statistik desa
-- Profil Desa — letak, wilayah, penduduk
-- Pemerintahan — Kepala Desa Tatang Saputra
-- Dusun — 6 dusun: Sukasetia, Setiamulya, Singabarong, Sukananjung, Tekahurip, Windusari
-- Potensi — padi organik, anyaman bambu / UMKM, BUMDes
-- Pariwisata — Curug Badak Hanoman (Dusun Setiamulya)
-- Layanan & Kesehatan — Puskesdes, Posyandu ILP
-- Pendidikan — 3 SD negeri, tidak ada SMP
-- Kontak — Kantor Desa, Jl. Raya Cigorowong No. 02, kode pos 46153
+Struktur mengikuti [kersik.desa.id](https://kersik.desa.id/):
+
+- Jelajahi Desa — kartu ikon (Profil, Infografis, IDM, Layanan, Berita, Belanja, Wisata, Galeri)
+- Profil Desa — letak, wilayah, penduduk (6.015 jiwa, BPS 2022)
+- Peta Desa — interaktif, 2 pin: Kantor Desa dan Curug Badak Hanoman (plus gambar peta cadangan)
+- SOTK — Kepala Desa Tatang Saputra; perangkat lain menunggu data resmi
+- Administrasi Penduduk — 6 dusun / 6 RW / 24 RT
+- APB Desa — menunggu data resmi
+- Berita Desa — menunggu data resmi
+- Potensi — padi organik (187 petani, 29,16 ha), anyaman bambu / UMKM, BUMDes (berdiri 2016)
+- Wisata — Curug Badak Hanoman (24.824 pengunjung 2024), Taman Wisata Alam Jabal Nur, Arga Hot Springs (wisata terdekat, administratif di Desa Sundakerta, Sukahening)
+- Beli dari Desa — produk UMKM tanpa harga (menunggu konfirmasi penjual)
+- Galeri Desa — kantor desa, warga Singabarong, Curug Badak, Posyandu
+- Layanan Desa — Puskesdes, Posyandu ILP; Kontak Desa — Jl. Raya Cigorowong No. 02, kode pos 46153
 
 ## Status: DRAF
 
@@ -25,26 +30,41 @@ Website ini masih contoh draf. Data berikut **menunggu konfirmasi Pemdes** dan t
 - Visi-misi desa
 - Sejarah desa
 - Struktur perangkat desa (nama + jabatan)
-- Kontak resmi dan jam layanan
+- Kontak resmi (WhatsApp, email) dan jam layanan
 - Jadwal Posyandu per dusun
-- Tiket dan jam buka Curug Badak
+- Tiket dan jam buka Curug Badak, Jabal Nur, dan Arga Hot Springs
 
 Data yang sudah terverifikasi: kode Kemendagri 32.06.32.2009, kode pos 46153, luas ±6 km², penduduk 6.015 jiwa (BPS 2022), 6 dusun / 6 RW / 24 RT, Curug Badak 24.824 pengunjung (2024), padi organik 5,00 ha → 29,16 ha (BPP Cisayong 2025).
 
-Foto padi dan anyaman di halaman ini adalah foto ilustrasi, bukan foto asli Sukasetia. Foto hero adalah Curug Badak.
+Foto padi dan anyaman di halaman ini adalah foto ilustrasi, bukan foto asli Sukasetia. Foto Jabal Nur: Peraknew (2019). Foto Arga Hot Springs: NativeIndonesia (2023).
 
 ## Cara pakai
 
-Situs statis (HTML + CSS + JS terpisah, lihat Struktur file di bawah). Tidak perlu build, database, atau login.
+Situs statis (HTML + CSS + JS terpisah, lihat Struktur file di bawah). Tidak perlu build, database, atau login. Buka `index.html` langsung atau jalankan server lokal, mis. `python3 -m http.server` dari folder ini.
 
 ### Struktur file
 
 ```
-index.html          — struktur konten
-css/style.css       — semua styling (SID)
-js/main.js          — menu HP, scroll-spy, tombol ke atas, tanggal
-assets/curug.jpg    — foto hero Curug Badak Hanoman
+index.html                  — struktur konten (38 KB, tanpa aset inline)
+css/style.css               — semua styling halaman
+css/maplibre-gl.css         — stylesheet library peta MapLibre GL
+js/main.js                  — JS halaman: inisialisasi peta, menu, carousel banner,
+                              scroll-spy, navigasi bawah HP, tombol ke atas
+js/hatch-maps.js            — runtime peta (MapLibre GL JS v5.24.1)
+js/map_helpers.js           — helper peta (daftar tempat + pin)
+assets/curug.jpg            — foto hero + kartu Curug Badak Hanoman
+assets/curug-badak-2.jpg    — foto kedua Curug Badak Hanoman
+assets/kantor-desa.jpg      — foto Kantor Kepala Desa Sukasetia
+assets/warga-singabarong.jpg — foto penyuluhan warga Dusun Singabarong (2023)
+assets/padi.jpg             — foto ilustrasi padi
+assets/anyaman.jpg          — foto ilustrasi anyaman bambu
+assets/posyandu.jpg         — foto kader Posyandu
+assets/jabal-nur.jpg        — foto Taman Wisata Alam Jabal Nur
+assets/arga-hot-springs.jpg — foto Arga Hot Springs
+assets/peta-sukasetia.png   — gambar peta cadangan (fallback bila peta interaktif gagal)
 ```
+
+Catatan: file ini dipisah dari export single-file (5,6 MB) agar halaman pertama ringan — `index.html` hanya ~38 KB dan aset dimuat terpisah. `hatch-maps.css` tidak ada karena di export aslinya tidak ada stylesheet runtime peta yang terpisah (gaya peta sudah termasuk dalam `css/maplibre-gl.css` dan `css/style.css`).
 
 ### Deploy ke Vercel
 
@@ -52,7 +72,9 @@ Proyek Vercel: `desa-sukasetia` (sebelumnya `website-desa-sukasetia`), terhubung
 
 ### Edit
 
-Edit langsung `index.html`, atau — untuk versi final yang diteruskan perangkat desa — pindahkan kontennya ke Google Sites agar perangkat desa bisa mengedit sendiri dari HP tanpa coding.
+Edit langsung `index.html` / `css/style.css` / `js/main.js`, atau — untuk versi final yang diteruskan perangkat desa — pindahkan kontennya ke Google Sites agar perangkat desa bisa mengedit sendiri dari HP tanpa coding.
+
+Perhatian: jangan rename file besar lewat tombol Edit di GitHub web — editor web tidak memuat isi file besar dan bisa mengosongkannya. Rename file besar lewat github.dev (klik kanan > Rename, tanpa membuka isi file).
 
 ## Lisensi konten
 
