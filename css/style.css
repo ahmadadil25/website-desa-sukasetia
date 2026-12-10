@@ -265,6 +265,14 @@
   .ke-atas.tampil{display:grid}
 
   @media (max-width:1020px){
+    .sotk-grid{grid-template-columns:repeat(2,1fr)}
+    .produk-grid,.galeri-grid{grid-template-columns:repeat(2,1fr)}
+    .wisata-kartu{grid-template-columns:1fr}
+    .wisata-kartu figure.foto-wisata img{aspect-ratio:21/9}
+    footer .kontak-baris{grid-template-columns:1fr 1fr}
+  }
+  /* Navbar desktop muat satu baris mulai 940px; burger hanya di bawah itu */
+  @media (max-width:940px){
     header.atas .wrap{flex-wrap:wrap;min-height:0}
     .nav-toggle{display:flex}
     nav.utama{flex-basis:100%}
@@ -274,11 +282,6 @@
     ul.submenu{position:static;box-shadow:none;border:0;background:rgba(0,0,0,.14);border-radius:0}
     ul.submenu a{color:#fff!important}
     ul.submenu a:hover{background:rgba(0,0,0,.18)}
-    .sotk-grid{grid-template-columns:repeat(2,1fr)}
-    .produk-grid,.galeri-grid{grid-template-columns:repeat(2,1fr)}
-    .wisata-kartu{grid-template-columns:1fr}
-    .wisata-kartu figure.foto-wisata img{aspect-ratio:21/9}
-    footer .kontak-baris{grid-template-columns:1fr 1fr}
   }
   @media (max-width:860px){
     .jelajahi{grid-template-columns:1fr;gap:8px}

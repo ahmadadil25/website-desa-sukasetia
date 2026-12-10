@@ -3,7 +3,7 @@
    Bagian 2: UI halaman (tahun, menu, submenu, scroll-spy, carousel banner,
    navigasi bawah HP, tombol ke atas). Dipisah dari export single-file. */
 
-  (function () {
+(function () {
     var kanvas = document.getElementById("peta-interaktif");
     var cadangan = document.getElementById("peta-cadangan");
     function tampilCadangan() {
@@ -29,8 +29,7 @@
     }
   })();
 
-
-  (function () {
+(function () {
     document.getElementById("tahun").textContent = String(new Date().getFullYear());
 
     var tombol = document.getElementById("nav-toggle");
@@ -66,16 +65,30 @@
     var bagian = tautan.map(function (a) {
       return document.querySelector(a.getAttribute("href"));
     }).filter(Boolean);
+    /* "Listing" dan "Belanja" sama-sama ke #beli: ingat yang terakhir diklik
+       supaya hanya satu menu yang menyala untuk seksi yang sama. */
+    var terakhirDiklik = null;
     function tandaiAktif() {
       var posisi = window.scrollY + 160;
       var aktif = bagian[0];
       bagian.forEach(function (el) {
         if (el.getBoundingClientRect().top + window.scrollY <= posisi) aktif = el;
       });
+      var cocok = aktif ? tautan.filter(function (a) {
+        return a.getAttribute("href") === "#" + aktif.id;
+      }) : [];
+      var dipilih = cocok.indexOf(terakhirDiklik) !== -1 ? terakhirDiklik : cocok[0];
       tautan.forEach(function (a) {
-        a.classList.toggle("aktif", aktif && a.getAttribute("href") === "#" + aktif.id);
+        a.classList.toggle("aktif", a === dipilih);
       });
     }
+    tautan.forEach(function (a) {
+      a.addEventListener("click", function () {
+        terakhirDiklik = a;
+        /* Klik menu ke seksi yang sama tidak menggulir, jadi tandai ulang sekarang */
+        tandaiAktif();
+      });
+    });
     /* Banner carousel HP: titik indikator mengikuti geseran */
     var track = document.getElementById("hero-track");
     var dots = Array.prototype.slice.call(document.querySelectorAll("#hero-dots button"));
