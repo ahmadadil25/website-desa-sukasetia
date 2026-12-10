@@ -35,7 +35,16 @@ Foto padi dan anyaman di halaman ini adalah foto ilustrasi, bukan foto asli Suka
 
 ## Cara pakai
 
-Situs statis satu file (`index.html`). Tidak perlu build, database, atau login.
+Situs statis (HTML + CSS + JS terpisah, lihat Struktur file di bawah). Tidak perlu build, database, atau login.
+
+### Struktur file
+
+```
+index.html          — struktur konten
+css/style.css       — semua styling (SID)
+js/main.js          — menu HP, scroll-spy, tombol ke atas, tanggal
+assets/curug.jpg    — foto hero Curug Badak Hanoman
+```
 
 ### Deploy ke Vercel
 
