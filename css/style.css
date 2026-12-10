@@ -181,9 +181,25 @@
     font-weight:800;color:var(--muted);margin-top:4px}
 
   /* Berita Desa */
-  .berita-kosong{background:var(--surface);border-radius:8px;box-shadow:var(--shadow);
-    padding:34px 28px;margin-top:26px;text-align:center;color:var(--muted)}
-  .berita-kosong b{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:6px}
+  .catatan-berita{margin-top:8px;color:var(--muted);font-size:.9rem}
+  .berita-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .berita-kartu{background:var(--surface);border-radius:8px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .berita-kartu figure{margin:0}
+  .foto-kartu{position:relative}
+  .berita-kartu .foto-kartu img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .berita-kartu figcaption{font-size:.8rem;color:var(--muted);padding:8px 20px 0;line-height:1.45}
+  .berita-kartu figcaption a{color:var(--muted)}
+  .isi-berita{padding:14px 20px 20px}
+  .tanggal-berita{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .isi-berita h3{font-size:1.12rem;margin:4px 0 8px}
+  .isi-berita p{color:var(--muted);font-size:.93rem}
+  /* Label kecil di atas foto: "Contoh" dan "Foto ilustrasi" */
+  .tanda{position:absolute;z-index:1;font-size:.8rem;font-weight:800;line-height:1.3;
+    padding:4px 10px;border-radius:999px}
+  .tanda-contoh{top:12px;left:12px;background:var(--amber-soft);color:var(--gold);
+    box-shadow:0 1px 5px rgba(0,0,0,.25)}
+  .tanda-ilustrasi{right:12px;bottom:12px;background:rgba(10,38,6,.8);color:#fff;font-weight:700}
 
   /* Potensi Desa */
   .potensi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:30px}
@@ -225,7 +241,13 @@
 
   /* Beli dari Desa */
   .produk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
-  .produk{background:var(--surface);border-radius:8px;box-shadow:var(--shadow);padding:20px}
+  .produk{background:var(--surface);border-radius:8px;box-shadow:var(--shadow);
+    overflow:hidden;display:flex;flex-direction:column}
+  .produk figure.foto-produk{margin:0;position:relative}
+  .produk figure.foto-produk img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .produk figure.foto-produk img.fokus-anyaman{object-position:62% center}
+  .produk figure.foto-produk img.fokus-sapu{object-position:center 72%}
+  .isi-produk{padding:16px 20px 20px}
   .produk .kategori{font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--heading)}
   .produk h3{font-size:1.08rem;margin-top:5px}
   .produk p{color:var(--muted);font-size:.9rem;margin-top:6px}
@@ -354,7 +376,7 @@
     .sotk-kartu .kaki .nama{font-size:.85rem}
     .sotk-kartu .kaki .jabatan{font-size:.78rem}
     .produk-grid,.galeri-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-    .produk{padding:14px}
+    .isi-produk{padding:12px 14px 14px}
     .produk h3{font-size:.98rem}
     .produk p{font-size:.85rem}
     figure.foto figcaption{font-size:.74rem}
@@ -373,8 +395,6 @@
     .apb .ilustrasi svg{width:104px;height:104px}
     .apb .kartu-anggaran{padding:14px 16px;margin-top:12px}
     .apb .kartu-anggaran .nilai{font-size:1.25rem}
-
-    .berita-kosong{padding:24px 18px;margin-top:20px}
 
     .potensi-grid{gap:38px;margin-top:24px}
     .potensi-item .lingkaran{width:min(220px,62vw)}
@@ -523,6 +543,13 @@
       padding:10px 0;font-size:.88rem;color:var(--muted)}
     .pembiayaan-mobile .surplus b{color:var(--ink)}
 
+    /* Berita: carousel geser, 1 kartu utuh per tampilan */
+    .catatan-berita{text-align:center}
+    .berita-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+      margin:20px -16px 0;padding:2px 16px 10px;scroll-padding-left:16px;scrollbar-width:none}
+    .berita-grid::-webkit-scrollbar{display:none}
+    .berita-kartu{flex:0 0 100%;scroll-snap-align:start}
+
     /* Potensi, Wisata, Beli: carousel geser seperti Kersik */
     .potensi-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
       margin:22px -16px 0;padding:2px 16px 10px;scroll-padding-left:16px;scrollbar-width:none}
@@ -601,7 +628,7 @@
 
   /* ===== Perbaikan 23 defect audit (teks kecil, target ketuk, kontras) =====
      Tautan inline di caption/sumber: area ketuk 44px tanpa menggeser teks. */
-  figure.foto figcaption a,.peta-cadangan figcaption a,
+  figure.foto figcaption a,.peta-cadangan figcaption a,.berita-kartu figcaption a,
   .wisata-kartu .sumber a,footer .kolom > div:nth-child(3) ul a{
     display:inline-flex;align-items:center;min-height:44px;
     padding:0 4px;margin:-13px -4px;vertical-align:middle}
