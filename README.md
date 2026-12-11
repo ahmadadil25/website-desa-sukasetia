@@ -2,7 +2,7 @@
 
 Website profil Desa Sukasetia, Kecamatan Cisayong, Kabupaten Tasikmalaya, Jawa Barat.
 
-**Website live: https://desa-sukasetia.vercel.app**
+**Website live: https://sukasetia-cisayong.vercel.app**
 
 Contoh / draf proker Tambahan (10%) KKN Kelompok 46 Universitas Siliwangi, Periode I TA 2026/2027.
 
@@ -68,7 +68,7 @@ Catatan: file ini dipisah dari export single-file (5,6 MB) agar halaman pertama 
 
 ### Deploy ke Vercel
 
-Proyek Vercel: `desa-sukasetia` (sebelumnya `website-desa-sukasetia`), terhubung ke repo ini branch `main`. Setiap push ke `main` auto-deploy ke https://desa-sukasetia.vercel.app (domain lama https://website-desa-sukasetia.vercel.app masih aktif).
+Proyek Vercel: `sukasetia-cisayong` (sebelumnya `desa-sukasetia`, `website-desa-sukasetia`), terhubung ke repo ini branch `main`. Setiap push ke `main` auto-deploy ke https://sukasetia-cisayong.vercel.app (domain lama https://desa-sukasetia.vercel.app dan https://website-desa-sukasetia.vercel.app masih aktif).
 
 ### Edit
 
