@@ -8,15 +8,17 @@ Contoh / draf proker Tambahan (10%) KKN Kelompok 46 Universitas Siliwangi, Perio
 
 ## Isi
 
-Struktur mengikuti [kersik.desa.id](https://kersik.desa.id/):
+Struktur dan tampilan mengikuti template SmartGovt (cileuleus.desa.id, sukasukur.desa.id, sukajadi-cisayong.desa.id) — situs statis contoh, bukan SmartGovt:
 
-- Jelajahi Desa — kartu ikon (Profil, Infografis, IDM, Layanan, Berita, Belanja, Wisata, Galeri)
+- Sekilas Desa — tagline, info Kecamatan/Kabupaten/Provinsi/Jam layanan, statistik (6 Dusun, 6 RW, 24 RT, Aparatur Desa menunggu data resmi, 8 Produk Warga)
+- Kabar Desa — 3 berita contoh (Posyandu ILP 26 Sep 2026, Curug Badak 24.824 pengunjung 2024, padi organik 29,16 ha 2025)
+- Sambutan Kepala Desa — Tatang Saputra, teks menunggu konfirmasi Pemdes
+- Kantor Desa — Jl. Raya Cigorowong No. 02, kode pos 46153; jam layanan, telepon, dan email menunggu data resmi
 - Profil Desa — letak, wilayah, penduduk (6.015 jiwa, BPS 2022)
 - Peta Desa — interaktif, 2 pin: Kantor Desa dan Curug Badak Hanoman (plus gambar peta cadangan)
 - SOTK — Kepala Desa Tatang Saputra; perangkat lain menunggu data resmi
 - Administrasi Penduduk — 6 dusun / 6 RW / 24 RT
 - APB Desa — menunggu data resmi
-- Berita Desa — menunggu data resmi
 - Potensi — padi organik (187 petani, 29,16 ha), anyaman bambu / UMKM, BUMDes (berdiri 2016)
 - Wisata — Curug Badak Hanoman (24.824 pengunjung 2024), Taman Wisata Alam Jabal Nur, Arga Hot Springs (wisata terdekat, administratif di Desa Sundakerta, Sukahening)
 - Beli dari Desa — produk UMKM tanpa harga (menunggu konfirmasi penjual)
