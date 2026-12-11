@@ -30,40 +30,99 @@ a{color:var(--primary)}
 img{max-width:100%;display:block}
 .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:32px}
 :focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
-section{scroll-margin-top:20px}
+section{scroll-margin-top:112px}
 
-.draft{background:#fdf3dc;color:var(--ink);font-size:.84rem;font-weight:600;
-  text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
-.draft b{color:#7a5208}
+.draft{display:none}
 
-/* Header putih ala Sukajadi (pb-p2448): min-height 76px, padding 10px 32px,
-   shadow 0 1px 0 rgba(21,26,24,.08), nama 17.5px/800, sub 13px opacity .8,
-   nav 14.5px/600, tombol primary pill 14.5px padding 12px 20px */
-header.atas{background:#fff;box-shadow:0 1px 0 rgba(21,26,24,.08);color:var(--ink)}
-.bar-desktop{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding-top:10px;padding-bottom:10px}
+/* Header ala Sukajadi (pb-p2448 + builder.css:1567-1575):
+   fixed di atas, z-index 60. Di atas hero (belum digulir) bar BENING:
+   latar transparan (menampakkan hero #9C4221 di belakangnya), teks putih,
+   tanpa shadow; tombol "Ajukan surat" putih + teks primer. Setelah digulir
+   (html.scrolled) bar memadat jadi putih, teks gelap, tombol primer.
+   Bar desktop: padding 10px 32px, container 1240px, min-height 76px isi
+   (+ padding = ~96px total, sama seperti render Sukajadi), nama 17.5px/800,
+   sub 13px opacity .8, nav 14.5px/600. Bar HP (<=980px): padding 8px 16px,
+   min-height 66px, hanya nama 16.5px/800 putih tanpa logo tanpa subteks. */
+header.atas{position:fixed;top:0;left:0;right:0;z-index:60;background-color:transparent;color:#fff;
+  transition:background-color .25s ease,box-shadow .25s ease,color .25s ease}
+html.scrolled header.atas{background-color:#fff;box-shadow:0 1px 0 rgba(21,26,24,.08);color:var(--ink)}
+.bar-desktop{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:20px;min-height:96px;padding-top:10px;padding-bottom:10px}
 .bar-mobile{display:none}
-a.ident{display:flex;align-items:center;gap:12px;min-width:0;max-width:400px;flex-shrink:1;text-decoration:none;color:var(--ink)}
-.logo-desa{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(156,66,33,.08);color:var(--primary)}
+a.ident{display:flex;align-items:center;gap:12px;min-width:0;max-width:400px;flex-shrink:1;text-decoration:none;color:inherit}
 .ident-teks{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ident .nama{font-size:17.5px;font-weight:800;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ident .kab{font-size:13px;line-height:1.35;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav.utama{font-size:14.5px;font-weight:600;min-width:0;flex:1}
-nav.utama ul.menu{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px}
-nav.utama ul.menu a{display:inline-flex;align-items:center;min-height:48px;padding:10px 11px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
-nav.utama ul.menu a:hover{color:var(--primary)}
+/* Nav satu baris + "Lainnya" (builder.css:1580-1592): ul nowrap, link
+   inline-flex padding 9px 11px radius 999px gap 6px; hover/focus-within
+   background rgba(127,127,127,.16) (bukan ganti warna teks); chevron
+   ::after 6px border rotate 45deg pada item ber-submenu. */
+nav.utama{display:flex;align-items:center;gap:4px;min-width:0;flex:1}
+nav.utama ul.menu{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:2px;flex:1 1 auto;min-width:0}
+nav.utama ul.menu>li{position:relative;flex:none}
+nav.utama ul.menu>li>a,nav.utama .lainnya-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border-radius:999px;
+  color:inherit;text-decoration:none;font:inherit;font-weight:600;font-size:14.5px;white-space:nowrap;background:none;border:0;cursor:pointer;min-height:44px}
+nav.utama ul.menu>li>a:hover,nav.utama ul.menu>li:focus-within>a,nav.utama .lainnya-btn:hover,nav.utama li.lainnya.is-open>.lainnya-btn{background:rgba(127,127,127,.16)}
+nav.utama ul.menu>li.has-sub>a::after,nav.utama .lainnya-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);opacity:.75}
+/* Dropdown: absolute, min-width 230px, radius 14px,
+   shadow 0 24px 50px -20px rgba(10,16,13,.45) + 0 0 0 1px rgba(10,16,13,.06),
+   padding 8px; link radius 8px padding .5rem .8rem, hover bg primer 8% + warna primer. */
+nav.utama .sub{display:none;position:absolute;left:0;top:100%;z-index:70;min-width:230px;flex-direction:column;gap:0;padding:8px;
+  background:#fff;color:#151a18;border:0;border-radius:14px;list-style:none;margin:0;
+  box-shadow:0 24px 50px -20px rgba(10,16,13,.45),0 0 0 1px rgba(10,16,13,.06)}
+nav.utama li.has-sub:hover>.sub,nav.utama li.has-sub:focus-within>.sub,nav.utama li.lainnya.is-open>.sub{display:flex}
+nav.utama li.lainnya>.sub{left:auto;right:0;max-height:70vh;overflow:auto}
+nav.utama .sub a{display:block;border-radius:8px;padding:.5rem .8rem;white-space:normal;color:#151a18;text-decoration:none;font-size:14.5px;font-weight:600}
+nav.utama .sub a:hover{background:rgba(156,66,33,.08);color:var(--primary)}
+/* Item ber-submenu yang pindah ke "Lainnya": submenunya jadi statis menjorok,
+   bukan flyout absolut. */
+nav.utama li.lainnya .sub .sub{position:static;display:flex;box-shadow:none;padding:0 0 0 12px;min-width:0;border-radius:0}
+/* Ikon pencarian 44px lingkaran, hover bg rgba(15,23,42,.06). */
+.cari-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:inherit;background:none;border:0;cursor:pointer}
+.cari-btn:hover{background:rgba(15,23,42,.06)}
+html:not(.scrolled) .cari-btn:hover{background:rgba(255,255,255,.16)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;
   padding:15px 24px;border-radius:999px;min-height:48px;font-size:15.5px;border:0;cursor:pointer;white-space:nowrap}
-.btn-header{background:var(--primary);color:#fff;font-size:14.5px;padding:12px 20px;flex-shrink:0}
+/* "Ajukan surat": di atas hero putih + teks primer; setelah digulir primer + teks putih. */
+.btn-header{background:#fff;color:var(--primary);font-size:14.5px;padding:12px 20px;flex-shrink:0}
+html.scrolled .btn-header{background:var(--primary);color:#fff}
 .btn.solid{background:var(--primary);color:#fff}
 .btn.outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
 .btn-putih{background:#fff;color:var(--primary)}
 .btn-outline-putih{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
-.nav-toggle{display:none;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;
-  padding:12px 4px;min-height:48px;cursor:pointer;align-items:center;gap:9px}
-.menu-mobile{display:none}
-.menu-mobile ul{list-style:none;margin:0;padding:0 16px 12px}
-.menu-mobile ul a{display:block;padding:13px 4px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;border-top:1px solid var(--line)}
-.menu-mobile.buka{display:block}
+/* Tombol "Menu" HP: pill latar #5e2814 (accent-dark Sukajadi), teks putih, tanpa ikon hamburger. */
+.nav-toggle{display:none;background:#5e2814;color:#fff;border:0;border-radius:999px;
+  font:inherit;font-weight:700;font-size:16px;padding:12px 20px;min-height:44px;cursor:pointer;align-items:center}
+/* Panel menu HP ala Sukajadi (pb-offcanvas-kanan): fixed kanan, lebar 85%
+   (max 360px), latar putih, geser dari kanan; overlay gelap #0006 di kiri. */
+.panel-lapisan{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.4)}
+.menu-panel{position:fixed;top:0;right:0;bottom:0;z-index:100;width:min(85vw,360px);max-height:100dvh;overflow-y:auto;
+  background:#fff;color:#111;padding:24px;transform:translateX(100%);transition:transform .3s ease,visibility 0s linear .3s;visibility:hidden}
+.menu-panel.buka{transform:none;visibility:visible;transition:transform .3s ease}
+.panel-tutup{display:inline-block;padding:12px 24px;border:0;border-radius:999px;background:var(--primary);color:#fff;
+  font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.menu-panel h3{font-size:20px;font-weight:800;margin:20px 0 0}
+.panel-ket{color:var(--muted);margin-top:4px}
+.panel-nav{margin-top:16px}
+.panel-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.panel-nav>ul>li>a,.panel-nav .grup-judul{display:block;padding:10px 0;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}
+.panel-nav .grup-sub{padding-left:16px}
+.panel-nav .grup-sub a,.panel-nav .cari-panel{display:block;padding:9px 0;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left;width:100%}
+.panel-nav a:hover,.panel-nav .cari-panel:hover{color:var(--primary)}
+/* Pencarian client-side: lapisan gelap + kotak putih di bawah header. */
+.cari-lapisan{position:fixed;inset:0;z-index:110;background:rgba(15,23,42,.45)}
+.cari-kotak{margin:110px auto 0;max-width:560px;width:calc(100% - 32px);background:#fff;border-radius:18px;padding:8px;
+  box-shadow:0 24px 50px -20px rgba(10,16,13,.45)}
+.cari-kotak form{display:flex;gap:8px}
+.cari-kotak input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:12px 14px}
+.cari-kotak input:focus{outline:none}
+.cari-kotak form:focus-within{outline:2px solid var(--primary);outline-offset:2px;border-radius:12px}
+.cari-kotak #cari-tutup{flex:none;border:0;border-radius:999px;background:var(--primary);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:7px 14px;cursor:pointer}
+.cari-hasil{list-style:none;margin:8px 0 0;padding:0;max-height:50vh;overflow-y:auto}
+.cari-hasil a{display:block;padding:12px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700}
+.cari-hasil a:hover{background:rgba(156,66,33,.08);color:var(--primary)}
+.cari-hasil small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.cari-kosong{padding:14px;color:var(--muted);font-weight:600}
+html.terkunci,html.terkunci body{overflow:hidden}
 
 /* Hero Sukajadi (pb-p84): bg primary + gradient, padding 180px 32px 136px,
    min-height 600px, justify flex-end. Lokasi 16px/700 rgba(255,255,255,.86),
@@ -322,6 +381,8 @@ footer .wrap{padding-inline:32px}
 .footer-tautan a:hover{text-decoration:underline;text-underline-offset:3px}
 .footer-bawah{display:flex;flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:20px 0 28px;font-size:14px;color:rgba(255,255,255,.7)}
 .footer-bawah p{margin:0}
+.footer-bawah .footer-draf{flex-basis:100%;color:rgba(255,255,255,.55)}
+.footer-bawah .footer-draf b{color:rgba(255,255,255,.8)}
 
 /* Tautan inline di caption/sumber: area ketuk 44px tanpa menggeser teks */
 figure.foto figcaption a,.peta-cadangan figcaption a,.sumber-foto a,
@@ -338,9 +399,9 @@ figure.foto figcaption a,.peta-cadangan figcaption a,.sumber-foto a,
 }
 @media (max-width:980px){
   .bar-desktop{display:none}
-  .bar-mobile{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:20px;background:#fff;padding:8px 16px;box-shadow:0 1px 0 rgba(21,26,24,.08);min-height:66px}
+  .bar-mobile{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:20px;padding:8px 16px;min-height:66px}
   .bar-mobile .ident .nama{font-size:16.5px}
-  .nav-toggle{display:flex}
+  .nav-toggle{display:inline-flex}
   .hero h1{font-size:72px}
   .layanan-grid{grid-template-columns:1fr 1fr}
   .sekilas-grid{grid-template-columns:1fr}
@@ -355,7 +416,7 @@ figure.foto figcaption a,.peta-cadangan figcaption a,.sumber-foto a,
   .potensi-grid{grid-template-columns:1fr}
 }
 @media (max-width:767px){
-  .bar-mobile .ident .kab{display:none}
+  section{scroll-margin-top:84px}
   .hero{padding:128px 16px 104px;min-height:520px}
   .hero .lokasi{font-size:14px}
   .hero h1{font-size:45px}
@@ -388,8 +449,7 @@ figure.foto figcaption a,.peta-cadangan figcaption a,.sumber-foto a,
   body{font-size:15px}
   .wrap{padding-inline:16px}
   .seksi .wrap{padding-inline:16px}
-  section{scroll-margin-top:20px}
-  .draft{font-size:.74rem;line-height:1.4;padding:5px 12px}
+  section{scroll-margin-top:84px}
   .seksi{padding:36px 0 4px}
   .subjudul{font-size:.98rem}
   .info-desa{gap:14px;margin-top:20px}
