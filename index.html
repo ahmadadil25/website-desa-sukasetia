@@ -17,7 +17,7 @@
 <div class="draft"><b>Draf contoh</b> — menunggu konfirmasi data resmi Pemdes.</div>
 
 <header class="atas">
-  <div class="wrap">
+  <div class="wrap bar-desktop">
     <a class="ident" href="#beranda">
       <span class="logo-desa" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M3 12l9-7 9 7z"/></svg>
@@ -27,147 +27,208 @@
         <span class="kab">Kec. Cisayong · Kab. Tasikmalaya</span>
       </span>
     </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-utama">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <span class="teks-menu">Menu</span>
-    </button>
     <nav class="utama" aria-label="Navigasi utama">
       <ul class="menu" id="menu-utama">
         <li><a href="#beranda">Beranda</a></li>
         <li><a href="#berita">Kabar Desa</a></li>
         <li><a href="#profil">Profil Desa</a></li>
         <li><a href="#peta">Peta Desa</a></li>
+        <li><a href="#administrasi">Statistik</a></li>
         <li><a href="#potensi">Potensi</a></li>
         <li><a href="#wisata">Wisata</a></li>
-        <li><a href="#beli">Beli dari Desa</a></li>
-        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#beli">Beli</a></li>
       </ul>
     </nav>
+    <a class="btn btn-header" href="#layanan">Layanan Desa</a>
   </div>
+  <div class="wrap bar-mobile">
+    <a class="ident" href="#beranda">
+      <span class="logo-desa" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M3 12l9-7 9 7z"/></svg>
+      </span>
+      <span class="ident-teks">
+        <span class="nama">Desa Sukasetia</span>
+        <span class="kab">Kec. Cisayong · Kab. Tasikmalaya</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="teks-menu">Menu</span>
+    </button>
+  </div>
+  <nav class="menu-mobile" id="menu-mobile" aria-label="Menu">
+    <ul>
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#berita">Kabar Desa</a></li>
+      <li><a href="#profil">Profil Desa</a></li>
+      <li><a href="#peta">Peta Desa</a></li>
+      <li><a href="#administrasi">Statistik</a></li>
+      <li><a href="#potensi">Potensi</a></li>
+      <li><a href="#wisata">Wisata</a></li>
+      <li><a href="#beli">Beli</a></li>
+      <li><a href="#layanan">Layanan Desa</a></li>
+      <li><a href="#kontak">Kontak Desa</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main id="beranda">
   <div class="hero">
-    <img class="bg" src="assets/curug.jpg" alt="Air terjun Curug Badak di tengah hutan hijau Sukasetia">
     <div class="wrap">
-      <div class="inner">
-        <p class="lokasi">Kecamatan Cisayong, Kabupaten Tasikmalaya, Jawa Barat</p>
-        <p class="salam">Sampurasun, wilujeng sumping di Sukasetia</p>
-        <h1>Desa Sukasetia</h1>
-        <p class="wilayah">Pemerintah Desa Sukasetia · Kecamatan Cisayong · Kabupaten Tasikmalaya</p>
-        <p class="deskripsi">Desa petani di kaki pegunungan Cisayong. Untuk urusan surat dan administrasi, warga datang ke kantor desa di Jl. Raya Cigorowong No. 02.</p>
-        <div class="cta">
-          <a class="btn solid" href="#berita">Baca kabar desa</a>
-          <a class="btn ghost" href="#profil">Profil Desa</a>
-        </div>
+      <p class="lokasi">Kecamatan Cisayong, Kabupaten Tasikmalaya, Jawa Barat</p>
+      <h1>Desa Sukasetia</h1>
+      <p class="tagline">Desa petani di kaki pegunungan Cisayong</p>
+      <div class="cta">
+        <a class="btn btn-putih" href="#berita">Baca kabar desa</a>
+        <a class="btn btn-outline-putih" href="#profil">Profil Desa</a>
       </div>
-      <p class="photo-credit">Foto: Curug Badak, Dusun Setiamulya</p>
+    </div>
+  </div>
+
+  <div class="layanan-cepat">
+    <div class="wrap">
+      <div class="layanan-grid">
+        <a class="layanan-kartu" href="#layanan">
+          <span class="ikon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span>
+          <h3>Surat online</h3>
+          <p>Ajukan dari rumah, tanpa antre</p>
+        </a>
+        <a class="layanan-kartu" href="#kontak">
+          <span class="ikon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <h3>Aduan dan saran</h3>
+          <p>Setiap laporan mendapat nomor tiket</p>
+        </a>
+        <a class="layanan-kartu" href="#beli">
+          <span class="ikon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8zM9 11V6a3 3 0 0 1 6 0v5"/></svg></span>
+          <h3>Produk warga</h3>
+          <p>Usaha dan buatan warga desa</p>
+        </a>
+        <a class="layanan-kartu" href="#administrasi">
+          <span class="ikon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.2 3.7-4.8 6.5-4.8s5.3 1.6 6.5 4.8M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.6c1.4.7 2.4 2 3 4.4"/></svg></span>
+          <h3>Data penduduk</h3>
+          <p>Penduduk, keluarga, dan wilayah</p>
+        </a>
+      </div>
     </div>
   </div>
 
   <section class="seksi sekilas" id="sekilas" aria-labelledby="judul-sekilas">
-    <div class="wrap">
-      <p class="kicker">Sekilas Desa Sukasetia</p>
-      <h2 id="judul-sekilas">Desa petani di kaki pegunungan Cisayong</h2>
-      <dl class="info-desa">
-        <div><dt>Kecamatan</dt><dd>Cisayong</dd></div>
-        <div><dt>Kabupaten</dt><dd>Tasikmalaya</dd></div>
-        <div><dt>Provinsi</dt><dd>Jawa Barat</dd></div>
-        <div><dt>Jam layanan</dt><dd><span class="belum">Menunggu data resmi</span></dd></div>
-      </dl>
-      <dl class="statistik">
-        <div><dt>Dusun</dt><dd>6</dd></div>
-        <div><dt>RW</dt><dd>6</dd></div>
-        <div><dt>RT</dt><dd>24</dd></div>
-        <div><dt>Aparatur Desa</dt><dd><span class="belum">Menunggu data resmi</span></dd></div>
-        <div><dt>Produk Warga</dt><dd>8</dd></div>
-      </dl>
+    <div class="wrap sekilas-grid">
+      <div>
+        <p class="kicker">Sekilas Desa Sukasetia</p>
+        <h2 id="judul-sekilas">Desa petani di kaki pegunungan Cisayong</h2>
+        <div class="info-desa">
+          <p><span>Kecamatan</span><br><strong>Cisayong</strong></p>
+          <p><span>Kabupaten</span><br><strong>Tasikmalaya</strong></p>
+          <p><span>Provinsi</span><br><strong>Jawa Barat</strong></p>
+          <p><span>Jam layanan</span><br><strong class="belum">Menunggu data resmi</strong></p>
+        </div>
+      </div>
+      <div>
+        <div class="statistik">
+          <div class="stat"><div class="stat-nilai">6</div><div class="stat-label">Dusun</div></div>
+          <div class="stat"><div class="stat-nilai">6</div><div class="stat-label">RW</div></div>
+          <div class="stat"><div class="stat-nilai">24</div><div class="stat-label">RT</div></div>
+          <div class="stat"><div class="stat-nilai belum">Menunggu data resmi</div><div class="stat-label">Aparatur Desa</div></div>
+          <div class="stat"><div class="stat-nilai">8</div><div class="stat-label">Produk Warga</div></div>
+        </div>
+        <p class="stat-catatan"><a href="#administrasi">Statistik lengkap</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="seksi" id="berita" aria-labelledby="judul-berita">
+  <section class="seksi kabar" id="berita" aria-labelledby="judul-berita">
     <div class="wrap">
       <p class="kicker">Kabar desa</p>
       <h2 id="judul-berita">Yang terjadi di Sukasetia</h2>
       <p class="catatan-berita">Contoh berita — berita resmi desa akan ditampilkan setelah diterbitkan oleh Pemerintah Desa.</p>
-      <div class="berita-grid">
-        <article class="berita-kartu">
-          <figure>
-            <div class="foto-kartu">
+      <div class="berita-rel">
+        <div class="berita-track" id="berita-track" tabindex="0" role="region" aria-label="Kabar desa">
+          <article class="berita-kartu">
+            <a class="foto-kartu" href="#berita" tabindex="-1" aria-hidden="true" data-hari="26" data-bulan="Sep 2026">
               <img src="assets/posyandu.jpg" width="700" height="338" loading="lazy" alt="Kader Posyandu Desa Sukasetia melayani warga di meja pendaftaran">
+              <span class="tanggal-badge"><span class="hari">26</span><span class="bulan">Sep 2026</span></span>
               <span class="tanda tanda-contoh">Contoh</span>
+            </a>
+            <div class="isi-berita">
+              <p class="tanggal-berita"><b>Kabar Desa</b> · <time datetime="2026-09-26">26 September 2026</time></p>
+              <h3>Posyandu ILP Sukasetia Dimonitoring Puskesmas Cisayong</h3>
+              <p>Puskesmas Cisayong melakukan monitoring dan evaluasi Posyandu Integrasi Layanan Primer (ILP) di Desa Sukasetia.</p>
             </div>
-            <figcaption>Foto: <a href="https://tabloidlintaspena.com/silaturahmi-kamtibmas-polsek-cisayong-bersama-kader-posyandu-desa-sukasetia/" target="_blank" rel="noopener">Tabloid Lintas Pena</a></figcaption>
-          </figure>
-          <div class="isi-berita">
-            <p class="tanggal-berita"><b>Kabar Desa</b> · <time datetime="2026-09-26">26 September 2026</time></p>
-            <h3>Posyandu ILP Sukasetia Dimonitoring Puskesmas Cisayong</h3>
-            <p>Puskesmas Cisayong melakukan monitoring dan evaluasi Posyandu Integrasi Layanan Primer (ILP) di Desa Sukasetia.</p>
-          </div>
-        </article>
-        <article class="berita-kartu">
-          <figure>
-            <div class="foto-kartu">
+            <p class="sumber-foto">Foto: <a href="https://tabloidlintaspena.com/silaturahmi-kamtibmas-polsek-cisayong-bersama-kader-posyandu-desa-sukasetia/" target="_blank" rel="noopener">Tabloid Lintas Pena</a></p>
+          </article>
+          <article class="berita-kartu">
+            <a class="foto-kartu" href="#berita" tabindex="-1" aria-hidden="true" data-hari="2024" data-bulan="">
               <img src="assets/curug.jpg" width="1600" height="1200" loading="lazy" alt="Air terjun Curug Badak Hanoman jatuh dari tebing di tengah hutan hijau Dusun Setiamulya">
+              <span class="tanggal-badge"><span class="hari tahun">2024</span></span>
               <span class="tanda tanda-contoh">Contoh</span>
+            </a>
+            <div class="isi-berita">
+              <p class="tanggal-berita"><b>Kabar Desa</b> · <time datetime="2024">2024</time></p>
+              <h3>Curug Badak Hanoman Dikunjungi 24.824 Wisatawan Sepanjang 2024</h3>
+              <p>Curug Badak Hanoman di Dusun Setiamulya menjadi destinasi yang paling banyak dikunjungi di Desa Sukasetia, dengan 24.824 pengunjung sepanjang 2024 — jumlah tertinggi yang pernah tercatat.</p>
             </div>
-          </figure>
-          <div class="isi-berita">
-            <p class="tanggal-berita"><b>Kabar Desa</b> · <time datetime="2024">2024</time></p>
-            <h3>Curug Badak Hanoman Dikunjungi 24.824 Wisatawan Sepanjang 2024</h3>
-            <p>Curug Badak Hanoman di Dusun Setiamulya menjadi destinasi yang paling banyak dikunjungi di Desa Sukasetia, dengan 24.824 pengunjung sepanjang 2024 — jumlah tertinggi yang pernah tercatat.</p>
-          </div>
-        </article>
-        <article class="berita-kartu">
-          <figure>
-            <div class="foto-kartu">
+          </article>
+          <article class="berita-kartu">
+            <a class="foto-kartu" href="#berita" tabindex="-1" aria-hidden="true" data-hari="2025" data-bulan="">
               <img src="assets/padi.jpg" width="1280" height="854" loading="lazy" alt="Foto ilustrasi bulir padi hijau yang mulai menguning di sawah">
+              <span class="tanggal-badge"><span class="hari tahun">2025</span></span>
               <span class="tanda tanda-contoh">Contoh</span>
               <span class="tanda tanda-ilustrasi">Foto ilustrasi</span>
+            </a>
+            <div class="isi-berita">
+              <p class="tanggal-berita"><b>Kabar Desa</b> · <time datetime="2025">2025</time></p>
+              <h3>Lahan Padi Organik Sukasetia Bertambah Menjadi 29,16 Hektare</h3>
+              <p>Lahan padi organik yang dikelola Poktan Mekar Jaya Hurip bertambah dari 5,00 hektare menjadi 29,16 hektare pada 2025.</p>
             </div>
-          </figure>
-          <div class="isi-berita">
-            <p class="tanggal-berita"><b>Kabar Desa</b> · <time datetime="2025">2025</time></p>
-            <h3>Lahan Padi Organik Sukasetia Bertambah Menjadi 29,16 Hektare</h3>
-            <p>Lahan padi organik yang dikelola Poktan Mekar Jaya Hurip bertambah dari 5,00 hektare menjadi 29,16 hektare pada 2025.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="seksi" id="sambutan" aria-labelledby="judul-sambutan">
-    <div class="wrap sambutan">
-      <div class="papan-nama" aria-hidden="true">
-        <div>
-          <p class="jabatan">Kepala Desa</p>
-          <p class="nama">Tatang Saputra</p>
-          <p class="desa">Desa Sukasetia</p>
+          </article>
+        </div>
+        <div class="berita-foot">
+          <a class="semua-kabar" href="#berita">Semua kabar desa</a>
+          <span class="berita-nav">
+            <button type="button" id="berita-prev" aria-label="Kabar sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
+            <button type="button" id="berita-next" aria-label="Kabar berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button>
+          </span>
         </div>
       </div>
-      <div>
-        <p class="kicker">Sambutan kepala desa</p>
-        <h2 id="judul-sambutan">Sambutan Kepala Desa Sukasetia</h2>
-        <p class="nama-besar">Tatang Saputra</p>
-        <p class="jabatan-besar">Kepala Desa Sukasetia</p>
-        <p class="redup">Teks sambutan resmi Kepala Desa menunggu konfirmasi Pemerintah Desa Sukasetia.</p>
-        <p>Untuk keperluan administrasi dan layanan warga, kantor desa berada di Jl. Raya Cigorowong No. 02, Desa Sukasetia, Kecamatan Cisayong, Kabupaten Tasikmalaya 46153.</p>
-      </div>
     </div>
   </section>
 
-  <section class="seksi" id="kantor-desa" aria-labelledby="judul-kantor">
+  <section class="seksi sambutan" id="sambutan" aria-labelledby="judul-sambutan">
     <div class="wrap">
-      <p class="kicker">Kantor desa</p>
-      <h2 id="judul-kantor">Datang ke kantor Desa Sukasetia</h2>
-      <p class="alamat">Jl. Raya Cigorowong No. 02, Desa Sukasetia, Kec. Cisayong, Kab. Tasikmalaya, Jawa Barat 46153</p>
-      <dl class="kantor-info">
-        <div><dt>Jam layanan</dt><dd><span class="belum">Menunggu data resmi</span></dd></div>
-        <div><dt>Telepon</dt><dd><span class="belum">Belum diisi</span></dd></div>
-        <div><dt>WhatsApp</dt><dd><span class="belum">Belum diisi</span></dd></div>
-        <div><dt>Surel</dt><dd><span class="belum">Belum diisi</span></dd></div>
-      </dl>
-      <p><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kantor%20Kepala%20Desa%20Sukasetia%2C%20Jl.%20Raya%20Cigorowong%20No.%2002%2C%20Cisayong%2C%20Tasikmalaya%2C%20Jawa%20Barat" target="_blank" rel="noopener">Petunjuk arah</a></p>
+      <p class="kicker">Sambutan kepala desa</p>
+      <h2 id="judul-sambutan">Sambutan Kepala Desa Sukasetia</h2>
+      <p class="intro">Tatang Saputra, Kepala Desa Sukasetia.</p>
+      <p class="redup">Teks sambutan resmi Kepala Desa menunggu konfirmasi Pemerintah Desa Sukasetia.</p>
+      <p>Untuk keperluan administrasi dan layanan warga, kantor desa berada di Jl. Raya Cigorowong No. 02, Desa Sukasetia, Kecamatan Cisayong, Kabupaten Tasikmalaya 46153.</p>
+    </div>
+  </section>
+
+  <section class="seksi kantor" id="kantor-desa" aria-labelledby="judul-kantor">
+    <div class="wrap kantor-grid">
+      <div>
+        <p class="kicker">Kantor desa</p>
+        <h2 id="judul-kantor">Datang ke kantor Desa Sukasetia</h2>
+        <p class="intro">Jl. Raya Cigorowong No. 02, Desa Sukasetia, Kec. Cisayong, Kab. Tasikmalaya, Jawa Barat 46153</p>
+        <div class="kantor-info">
+          <div class="info-item">
+            <span class="ikon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <div><h3>Jam layanan</h3><p><span class="belum">Menunggu data resmi</span></p></div>
+          </div>
+          <div class="info-item">
+            <span class="ikon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <div><h3>Telepon</h3><p><span class="belum">Belum diisi</span></p></div>
+          </div>
+          <div class="info-item">
+            <span class="ikon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div><h3>Surel</h3><p><span class="belum">Belum diisi</span></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="kantor-aksi">
+        <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kantor%20Kepala%20Desa%20Sukasetia%2C%20Jl.%20Raya%20Cigorowong%20No.%2002%2C%20Cisayong%2C%20Tasikmalaya%2C%20Jawa%20Barat" target="_blank" rel="noopener">Petunjuk arah</a>
+        <a class="btn outline" href="#kontak">Kirim aduan atau saran</a>
+      </div>
     </div>
   </section>
 
@@ -488,59 +549,70 @@
           <dd><b>Tiga SD negeri</b> melayani anak-anak Sukasetia, di antaranya SD Negeri Sukasetia dan SDN Cigorowong. Jenjang SMP ditempuh di luar desa.</dd>
         </div>
       </dl>
+      <p class="catatan-layanan">Surat diurus langsung di kantor desa (Jl. Raya Cigorowong No. 02); belum ada pengajuan surat online. Aduan dan saran dicatat manual oleh perangkat desa di kantor desa; tidak ada nomor tiket otomatis.</p>
     </div>
   </section>
 </main>
 
 <footer id="kontak">
-  <div class="wrap">
-    <dl class="kontak-baris">
-      <!-- WhatsApp resmi desa: ganti teks "Belum diisi" dengan nomornya, lalu bungkus dengan tautan wa.me/62… -->
-      <div><dt>WhatsApp</dt><dd><span class="belum-diisi">Belum diisi</span></dd></div>
-      <!-- Email resmi desa: ganti teks "Belum diisi" dengan alamatnya, lalu bungkus dengan tautan mailto:… -->
-      <div><dt>Email</dt><dd><span class="belum-diisi">Belum diisi</span></dd></div>
-      <div><dt>Jam Layanan Kantor Desa</dt><dd><span class="belum-diisi">Menunggu data resmi</span></dd></div>
-      <div><dt>Alamat Kantor Desa</dt><dd>Jl. Raya Cigorowong No. 02<small>Desa Sukasetia, Kec. Cisayong, Kab. Tasikmalaya 46153</small></dd></div>
-    </dl>
-    <div class="kolom">
-      <div>
-        <h3>Pemerintah Desa Sukasetia</h3>
-        <p>Jl. Raya Cigorowong No. 02, Desa Sukasetia,<br>Kecamatan Cisayong, Kabupaten Tasikmalaya,<br>Provinsi Jawa Barat 46153</p>
+  <div class="wrap footer-atas">
+    <div class="footer-ident">
+      <h2>Desa Sukasetia</h2>
+      <p class="footer-alamat">Kecamatan Cisayong, Kabupaten Tasikmalaya, Jawa Barat</p>
+      <div class="footer-kontak">
+        <div class="kontak-item">
+          <span class="ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+          <p>Jl. Raya Cigorowong No. 02, Desa Sukasetia, Kec. Cisayong, Kab. Tasikmalaya, Jawa Barat 46153</p>
+        </div>
+        <div class="kontak-item">
+          <span class="ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <p>Jam layanan: <span class="belum-diisi">Menunggu data resmi</span></p>
+        </div>
+        <div class="kontak-item">
+          <span class="ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <p>Telepon: <span class="belum-diisi">Belum diisi</span></p>
+        </div>
+        <div class="kontak-item">
+          <span class="ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <p>Surel: <span class="belum-diisi">Belum diisi</span></p>
+        </div>
       </div>
+    </div>
+    <div class="footer-tautan">
       <div>
-        <h3>Menu Website</h3>
+        <h3>Tentang Desa</h3>
         <ul>
           <li><a href="#profil">Profil Desa</a></li>
           <li><a href="#peta">Peta Desa</a></li>
+          <li><a href="#administrasi">Statistik</a></li>
+          <li><a href="#potensi">Potensi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pemerintahan</h3>
+        <ul>
           <li><a href="#sotk">SOTK</a></li>
           <li><a href="#administrasi">Administrasi Penduduk</a></li>
           <li><a href="#apb">APB Desa</a></li>
-          <li><a href="#berita">Berita Desa</a></li>
-          <li><a href="#potensi">Potensi Desa</a></li>
-          <li><a href="#wisata">Wisata Desa</a></li>
-          <li><a href="#beli">Beli dari Desa</a></li>
           <li><a href="#galeri">Galeri Desa</a></li>
         </ul>
       </div>
       <div>
-        <h3>Sumber Data</h3>
+        <h3>Layanan</h3>
         <ul>
-          <li>BPS 2022 — jumlah penduduk</li>
-          <li>BPP Cisayong 2025 — lahan padi organik</li>
-          <li>Data kunjungan Curug Badak 2024</li>
-          <li>Foto Curug Badak: <a href="https://nativeindonesia.com/curug-badak/" target="_blank" rel="noopener">Native Indonesia</a></li>
+          <li><a href="#berita">Kabar Desa</a></li>
+          <li><a href="#beli">Produk Warga</a></li>
+          <li><a href="#wisata">Wisata Desa</a></li>
+          <li><a href="#layanan">Layanan Desa</a></li>
         </ul>
       </div>
     </div>
-    <div class="hak">
-      <p>© <span id="tahun">2026</span> Pemerintah Desa Sukasetia, Kecamatan Cisayong.</p>
-    </div>
+  </div>
+  <div class="wrap footer-bawah">
+    <p>© <span id="tahun">2026</span> Desa Sukasetia</p>
+    <p>Kecamatan Cisayong · Kabupaten Tasikmalaya</p>
   </div>
 </footer>
-
-<button class="ke-atas" id="ke-atas" aria-label="Kembali ke atas">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
 
 <script src="js/hatch-maps.js"></script>
 <script src="js/map_helpers.js"></script>

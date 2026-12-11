@@ -8,8 +8,9 @@ Contoh / draf proker Tambahan (10%) KKN Kelompok 46 Universitas Siliwangi, Perio
 
 ## Isi
 
-Struktur dan tampilan mengikuti template SmartGovt (cileuleus.desa.id, sukasukur.desa.id, sukajadi-cisayong.desa.id) — situs statis contoh, bukan SmartGovt:
+Struktur dan tampilan mengikuti template SmartGovt desa Sukajadi (sukajadi-cisayong.desa.id) — warna primer #9C4221, hero blok warna solid, H1 96px — situs statis contoh, bukan SmartGovt:
 
+- Hero blok warna #9C4221 + 4 kartu layanan (Surat online, Aduan dan saran, Produk warga, Data penduduk — tautan ke seksi yang ada; surat diurus langsung di kantor desa, aduan dicatat manual tanpa nomor tiket)
 - Sekilas Desa — tagline, info Kecamatan/Kabupaten/Provinsi/Jam layanan, statistik (6 Dusun, 6 RW, 24 RT, Aparatur Desa menunggu data resmi, 8 Produk Warga)
 - Kabar Desa — 3 berita contoh (Posyandu ILP 26 Sep 2026, Curug Badak 24.824 pengunjung 2024, padi organik 29,16 ha 2025)
 - Sambutan Kepala Desa — Tatang Saputra, teks menunggu konfirmasi Pemdes
